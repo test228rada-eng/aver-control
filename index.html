@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AVer VC520 Pro2 — PTZ Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- LOGIN SCREEN -->
+        <div id="login-screen" class="screen active">
+            <div class="login-card">
+                <div class="aver-logo">AVer</div>
+                <h2 class="login-title">Login</h2>
+
+                <button id="auto-discover" class="btn secondary">🔍 Автопоиск камеры в сети</button>
+                <div id="discover-results" class="results"></div>
+
+                <div class="divider">или введите вручную</div>
+
+                <div class="input-group">
+                    <input type="text" id="ip" placeholder="Device IP" autocomplete="off">
+                    <input type="text" id="username" placeholder="Account" value="admin">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+
+                <button id="login-btn" class="btn primary">Login</button>
+                <div id="status" class="status"></div>
+            </div>
+        </div>
+
+        <!-- CONTROL SCREEN -->
+        <div id="control-screen" class="screen">
+            <header>
+                <button id="back-btn" class="back">← Назад</button>
+                <div id="device-name" class="device-name">AVer VC520 Pro2</div>
+            </header>
+
+            <div class="control-panel">
+                <!-- D-Pad -->
+                <div class="dpad-container">
+                    <div class="dpad">
+                        <button data-dir="up" class="ptz-btn up">▲</button>
+                        <button data-dir="left" class="ptz-btn left">◀</button>
+                        <button data-dir="right" class="ptz-btn right">▶</button>
+                        <button data-dir="down" class="ptz-btn down">▼</button>
+                    </div>
+                </div>
+
+                <!-- Zoom + Smart Frame -->
+                <div class="zoom-panel">
+                    <button id="zoom-in" class="zoom-btn large">+</button>
+                    <button id="smart-frame-btn" class="smart-frame-btn">Smart Frame</button>
+                    <button id="zoom-out" class="zoom-btn large">−</button>
+                </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="presets-section">
+                <div class="preset-tabs">
+                    <button id="tab-set" class="tab">Set</button>
+                    <button id="tab-go" class="tab active">Load</button>
+                </div>
+                <div class="preset-grid" id="preset-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

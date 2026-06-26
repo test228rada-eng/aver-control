@@ -1,0 +1,222 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background: #0f0f0f;
+    color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app { max-width: 520px; width: 100%; margin: 0 auto; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* === LOGIN === */
+.login-card {
+    background: #1c1c1e;
+    border-radius: 28px;
+    padding: 40px 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    text-align: center;
+}
+
+.aver-logo {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #0066ff, #00ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.login-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 20px;
+    margin: 12px 0;
+    background: #2a2a2e;
+    border: 1px solid #3a3a3e;
+    border-radius: 14px;
+    color: white;
+    font-size: 17px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #0066ff;
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.25);
+}
+
+/* === CONTROL SCREEN === */
+header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.back {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 28px;
+    padding: 5px 10px;
+}
+
+.device-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.control-panel {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+/* D-Pad */
+.dpad-container {
+    position: relative;
+}
+
+.dpad {
+    width: 220px;
+    height: 220px;
+    background: #1f1f1f;
+    border-radius: 50px;
+    position: relative;
+    box-shadow: inset 0 8px 16px rgba(0,0,0,0.6),
+                0 10px 20px rgba(0,0,0,0.5);
+}
+
+.ptz-btn {
+    position: absolute;
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    font-size: 32px;
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    transition: all 0.1s;
+}
+
+.ptz-btn:active {
+    transform: scale(0.9);
+    background: #0066ff;
+}
+
+.up    { top: 15px; left: 50%; transform: translateX(-50%); }
+.down  { bottom: 15px; left: 50%; transform: translateX(-50%); }
+.left  { left: 15px; top: 50%; transform: translateY(-50%); }
+.right { right: 15px; top: 50%; transform: translateY(-50%); }
+
+/* Zoom Panel */
+.zoom-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.zoom-btn.large {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    font-size: 42px;
+    background: #2c2c2e;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.smart-frame-btn {
+    padding: 14px 32px;
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Presets */
+.preset-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    background: #2a2a2e;
+    border: none;
+    border-radius: 12px;
+    color: #aaa;
+    font-weight: 600;
+}
+
+.tab.active {
+    background: #0066ff;
+    color: white;
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.preset-btn {
+    background: #2a2a2e;
+    padding: 20px 10px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.preset-btn:active {
+    background: #0066ff;
+    transform: scale(0.95);
+}
+
+.btn {
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.primary { background: linear-gradient(90deg, #0066ff, #00aaff); color: white; }
+.secondary { background: #2a2a2e; color: #ccc; }
+
+.results button {
+    width: 100%;
+    padding: 14px;
+    margin: 6px 0;
+    background: #2a2a2e;
+    border-radius: 12px;
+    border: none;
+}
